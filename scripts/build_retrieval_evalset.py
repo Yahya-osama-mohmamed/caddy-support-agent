@@ -122,8 +122,7 @@ async def main() -> None:
     for key, value in stats.most_common():
         print(f"  {key:<38} {value:>5}")
     print(
-        f"\neval items: {len(out)}  "
-        f"(section-level {n_section}, page-level {len(out) - n_section})"
+        f"\neval items: {len(out)}  (section-level {n_section}, page-level {len(out) - n_section})"
     )
     print(f"median relevant chunks per query: {report['median_relevant_chunks']}")
 

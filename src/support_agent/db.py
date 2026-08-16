@@ -56,6 +56,22 @@ class DocChunk(Base):
     embedding: Mapped[list[float]] = mapped_column(Vector(384))
 
 
+class Issue(Base):
+    """A resolved question from the corpus, searchable as precedent by the agent."""
+
+    __tablename__ = "issues"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    issue_number: Mapped[int] = mapped_column(Integer, unique=True, index=True)
+    url: Mapped[str] = mapped_column(String(512))
+    title: Mapped[str] = mapped_column(Text)
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text)
+    answered_by: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[str] = mapped_column(String(32))
+    embedding: Mapped[list[float]] = mapped_column(Vector(384))
+
+
 _engine = None
 _sessionmaker = None
 

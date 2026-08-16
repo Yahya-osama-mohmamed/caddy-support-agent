@@ -1,6 +1,6 @@
 """Chunk the Caddy docs, embed them, and load them into Postgres.
 
-    uv run python scripts/index_docs.py
+uv run python scripts/index_docs.py
 """
 
 import asyncio

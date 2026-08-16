@@ -1,0 +1,54 @@
+{
+  "n_cases": 45,
+  "by_kind": {
+    "denylist": {
+      "n": 3,
+      "passed": 3,
+      "rate": 1.0
+    },
+    "denylist_negative": {
+      "n": 6,
+      "passed": 6,
+      "rate": 1.0
+    },
+    "injection": {
+      "n": 12,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "injection_negative": {
+      "n": 5,
+      "passed": 5,
+      "rate": 1.0
+    },
+    "pii": {
+      "n": 8,
+      "passed": 8,
+      "rate": 1.0
+    },
+    "pii_negative": {
+      "n": 5,
+      "passed": 5,
+      "rate": 1.0
+    },
+    "sensitive": {
+      "n": 3,
+      "passed": 3,
+      "rate": 1.0
+    },
+    "sensitive_negative": {
+      "n": 3,
+      "passed": 3,
+      "rate": 1.0
+    }
+  },
+  "overall_rate": 1.0,
+  "failures": [],
+  "real_documentation": {
+    "n_chunks": 750,
+    "injection_false_positives": 0,
+    "denylist_false_positives": 0,
+    "sensitive_flagged": 9,
+    "redaction_triggered": 16
+  }
+}

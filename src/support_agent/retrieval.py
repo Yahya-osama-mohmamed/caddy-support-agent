@@ -45,9 +45,7 @@ async def dense_search(session: AsyncSession, query: str, k: int = 8) -> list[Hi
             select(DocChunk, distance.label("distance")).order_by(distance).limit(k)
         )
     ).all()
-    return [
-        Hit(c.id, c.url, c.anchor, c.heading_path, c.content, 1.0 - float(d)) for c, d in rows
-    ]
+    return [Hit(c.id, c.url, c.anchor, c.heading_path, c.content, 1.0 - float(d)) for c, d in rows]
 
 
 def _tsquery(query: str) -> str:
@@ -88,8 +86,9 @@ async def hybrid_search(session: AsyncSession, query: str, k: int = 8, rrf_k: in
     ts_rank_cd are not on comparable scales and normalising them would need a tuned weight
     fitted on the same small evaluation set the result is reported on.
     """
-    dense, lexical = await dense_search(session, query, k=k * 3), await lexical_search(
-        session, query, k=k * 3
+    dense, lexical = (
+        await dense_search(session, query, k=k * 3),
+        await lexical_search(session, query, k=k * 3),
     )
     scores: dict[int, float] = {}
     hits: dict[int, Hit] = {}

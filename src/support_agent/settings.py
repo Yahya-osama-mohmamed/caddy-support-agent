@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://postgres@127.0.0.1:5432/support_agent"
 
     anthropic_api_key: str = ""
-    llm_model: str = "claude-sonnet-5"
+    llm_model: str = "claude-opus-5"
     llm_timeout_seconds: float = 30.0
     llm_max_retries: int = 3
 

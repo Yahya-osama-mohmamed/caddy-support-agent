@@ -24,6 +24,15 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
+# The full-text index is functional (`to_tsvector(...)`), which SQLAlchemy's metadata cannot
+# express and autogenerate therefore cannot see. Without this it is emitted as a DROP in
+# every subsequent revision, silently removing the index the lexical retrieval arm needs.
+UNMANAGED_INDEXES = {"ix_doc_chunks_fts"}
+
+
+def include_object(obj, name, type_, reflected, compare_to):  # noqa: ARG001
+    return not (type_ == "index" and name in UNMANAGED_INDEXES)
+
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
@@ -55,7 +64,9 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=target_metadata)
+    context.configure(
+        connection=connection, target_metadata=target_metadata, include_object=include_object
+    )
 
     with context.begin_transaction():
         context.run_migrations()

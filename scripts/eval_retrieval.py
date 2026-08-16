@@ -86,9 +86,7 @@ async def run(config: str) -> dict:
     for gran in ("section", "page"):
         subset = [p for p in per_item if p["granularity"] == gran]
         if subset:
-            summary[f"recall@5_{gran}"] = round(
-                float(np.mean([p["recall@5"] for p in subset])), 4
-            )
+            summary[f"recall@5_{gran}"] = round(float(np.mean([p["recall@5"] for p in subset])), 4)
             summary[f"n_{gran}"] = len(subset)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
