@@ -1,0 +1,17 @@
+{
+  "n_eval_items": 124,
+  "granularity": {
+    "section": 67,
+    "page": 57
+  },
+  "median_relevant_chunks": 7,
+  "counts": {
+    "pairs_with_citations": 130,
+    "kept": 124,
+    "citation_resolved_to_section": 80,
+    "citation_resolved_to_page": 69,
+    "citation_anchor_missing_used_page": 21,
+    "citation_page_not_in_index": 19,
+    "dropped_no_resolvable_citation": 6
+  }
+}

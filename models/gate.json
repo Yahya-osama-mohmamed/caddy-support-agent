@@ -1,0 +1,11 @@
+{
+  "auto_handle_threshold": 0.6985999941825867,
+  "route_threshold": 0.7092000246047974,
+  "cost_wrong_auto_handle": 10.0,
+  "cost_wrong_route": 3.0,
+  "cost_escalate": 1.0,
+  "tuned_on_split": "val",
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "logreg_C": 4.0,
+  "class_weight": "balanced"
+}

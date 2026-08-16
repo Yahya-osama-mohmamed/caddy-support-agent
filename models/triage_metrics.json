@@ -1,0 +1,142 @@
+{
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "n_train": 1225,
+  "n_val": 409,
+  "n_test": 409,
+  "cost_wrong_auto_handle": 10.0,
+  "cost_wrong_route": 3.0,
+  "logreg_C": 4.0,
+  "class_weight": "balanced",
+  "bootstrap_resamples": 2000,
+  "embeddings": {
+    "accuracy": [
+      0.5917,
+      0.5428,
+      0.6406
+    ],
+    "macro_f1": [
+      0.4576,
+      0.4203,
+      0.4951
+    ]
+  },
+  "tfidf": {
+    "accuracy": [
+      0.5868,
+      0.5403,
+      0.6333
+    ],
+    "macro_f1": [
+      0.4393,
+      0.4021,
+      0.4745
+    ]
+  },
+  "majority": {
+    "accuracy": [
+      0.4792,
+      0.4327,
+      0.5257
+    ],
+    "macro_f1": [
+      0.162,
+      0.1504,
+      0.1728
+    ]
+  },
+  "per_class_test": {
+    "bug": {
+      "precision": 0.6032608695652174,
+      "recall": 0.7602739726027398,
+      "f1-score": 0.6727272727272727,
+      "support": 146.0
+    },
+    "documentation": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 7.0
+    },
+    "feature": {
+      "precision": 0.4948453608247423,
+      "recall": 0.8,
+      "f1-score": 0.6114649681528662,
+      "support": 60.0
+    },
+    "question": {
+      "precision": 0.7685185185185185,
+      "recall": 0.42346938775510207,
+      "f1-score": 0.5460526315789473,
+      "support": 196.0
+    },
+    "accuracy": 0.5916870415647921,
+    "macro avg": {
+      "precision": 0.46665618722711955,
+      "recall": 0.49593584008946046,
+      "f1-score": 0.4575612181147716,
+      "support": 409.0
+    },
+    "weighted avg": {
+      "precision": 0.6562260103560779,
+      "recall": 0.5916870415647921,
+      "f1-score": 0.5915217498699938,
+      "support": 409.0
+    }
+  },
+  "gate": {
+    "tuned_on": "val",
+    "auto_handle": {
+      "threshold": 0.6985999941825867,
+      "cost_ratio": 10.0,
+      "val": {
+        "tau": 0.6985999941825867,
+        "cost": 82.0,
+        "n_acted": 35,
+        "n_wrong": 0,
+        "n_escalated": 82,
+        "precision_when_acted": 1.0
+      }
+    },
+    "route": {
+      "threshold": 0.7092000246047974,
+      "cost_ratio": 3.0,
+      "val": {
+        "tau": 0.7092000246047974,
+        "cost": 266.0,
+        "n_acted": 80,
+        "n_wrong": 18,
+        "n_escalated": 212,
+        "precision_when_acted": 0.775
+      }
+    },
+    "test_tier_distribution": {
+      "auto_handle": 0.0636,
+      "route": 0.2298,
+      "escalate": 0.7066
+    },
+    "test_precision": {
+      "auto_handle": {
+        "value": 0.9615,
+        "ci95": [
+          0.8111,
+          0.9932
+        ],
+        "n": 26
+      },
+      "route": {
+        "value": 0.7553,
+        "ci95": [
+          0.6595,
+          0.8311
+        ],
+        "n": 94
+      }
+    },
+    "llm_calls_avoided_fraction": 0.2934,
+    "test_n": {
+      "auto_handle": 26,
+      "route": 94,
+      "escalate": 289
+    }
+  }
+}

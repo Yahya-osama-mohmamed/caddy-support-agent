@@ -1,0 +1,44 @@
+{
+  "n_queries": 124,
+  "n_misses": 52,
+  "categories": {
+    "identifier_in_target_but_unranked": 20,
+    "right_page_wrong_section": 16,
+    "topic_mismatch_concept_page": 10,
+    "long_diluted_query": 6
+  },
+  "examples": {
+    "identifier_in_target_but_unranked": [
+      3351,
+      3404,
+      4094,
+      4242,
+      4304
+    ],
+    "topic_mismatch_concept_page": [
+      3370,
+      4255,
+      4430,
+      4512,
+      5128
+    ],
+    "long_diluted_query": [
+      3438,
+      3659,
+      5740,
+      7036,
+      7283
+    ],
+    "right_page_wrong_section": [
+      3613,
+      3645,
+      3930,
+      3993,
+      4166
+    ]
+  },
+  "median_query_chars": {
+    "miss": 602.0,
+    "hit": 581.5
+  }
+}

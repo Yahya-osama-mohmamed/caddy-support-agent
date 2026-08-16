@@ -8,3 +8,15 @@ __pycache__/
 # Raw GitHub API dumps: large, re-fetchable, and not the artefact we reason about.
 # The filtered corpus and the filter report are committed instead.
 data/raw/
+
+# Local Postgres cluster created by scripts/db_up.py — machine state, not source.
+data/pgdata/
+
+# Regenerable derived artefacts.
+data/triage/embeddings/
+data/eval/chunk_text.json
+models/*.pkl
+
+# Throwaway exploration scripts.
+tmp_*.py
+probe_*.py

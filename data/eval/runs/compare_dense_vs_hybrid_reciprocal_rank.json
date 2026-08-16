@@ -1,0 +1,19 @@
+{
+  "mean_difference": 0.050822452636968767,
+  "ci95": [
+    -0.002478238607270867,
+    0.10589869751664105
+  ],
+  "p_permutation": 0.0746,
+  "n_pairs": 124,
+  "n_better": 39,
+  "n_worse": 29,
+  "n_tied": 56,
+  "baseline": "dense",
+  "candidate": "hybrid",
+  "metric": "reciprocal_rank",
+  "baseline_mean": 0.24097222222222223,
+  "candidate_mean": 0.291794674859191,
+  "minimum_detectable_difference": 0.07874146567567057,
+  "n_required_for_observed_effect": 298
+}

@@ -26,7 +26,9 @@ MIN_ANSWER_CHARS = 300
 MIN_QUESTION_CHARS = 80
 
 QUOTE_LINE = re.compile(r"^\s*>.*$", re.MULTILINE)
-DOCS_URL = re.compile(r"https?://caddyserver\.com/docs[^\s)\]]*")
+# Trailing sentence punctuation is not part of the URL. Without the trim, links written mid
+# sentence ("see /docs/caddyfile.") resolve to nothing and are silently lost as ground truth.
+DOCS_URL = re.compile(r"https?://caddyserver\.com/docs[^\s)\]]*[^\s)\].,;:!?'\"]")
 
 # Caddy maintainers append a standing form letter redirecting usage questions to the
 # community forum. It is not part of the answer, and it inflated 27% of replies past the

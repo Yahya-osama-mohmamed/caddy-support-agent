@@ -778,7 +778,7 @@ Cited docs: <https://caddyserver.com/docs/running#local-https-with-docker>
 > 
 > If you plan on using the admin API for making config changes, you should switch to the `caddy-api.service` file instead https://caddyserver.com/docs/running#unit-files
 
-Cited docs: <https://caddyserver.com/docs/running#overrides.>, <https://caddyserver.com/docs/running#unit-files>
+Cited docs: <https://caddyserver.com/docs/running#overrides>, <https://caddyserver.com/docs/running#unit-files>
 
 ---
 
@@ -1149,7 +1149,7 @@ Cited docs: <https://caddyserver.com/docs/caddyfile/options>
 > 
 > Also `*` doesn't make sense as a site address, I suggest you change that. See https://caddyserver.com/docs/caddyfile/concepts#addresses
 
-Cited docs: <https://caddyserver.com/docs/caddyfile/concepts#addresses>, <https://caddyserver.com/docs/caddyfile/options#name.>
+Cited docs: <https://caddyserver.com/docs/caddyfile/concepts#addresses>, <https://caddyserver.com/docs/caddyfile/options#name>
 
 ---
 
