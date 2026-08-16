@@ -20,3 +20,8 @@ models/*.pkl
 # Throwaway exploration scripts.
 tmp_*.py
 probe_*.py
+
+# Personal study material. Kept beside the project but out of the history: it is written in
+# the first person and includes prepared interview answers, which is not what a reader of
+# this repository is here for.
+docs/*.pdf
