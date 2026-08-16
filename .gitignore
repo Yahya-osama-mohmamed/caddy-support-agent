@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Raw GitHub API dumps: large, re-fetchable, and not the artefact we reason about.
+# The filtered corpus and the filter report are committed instead.
+data/raw/

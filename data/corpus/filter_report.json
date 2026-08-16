@@ -1,0 +1,24 @@
+{
+  "source_repo": "caddyserver/caddy",
+  "source_filter": "state:closed label:'question :grey_question:'",
+  "raw_issues": 678,
+  "kept": 314,
+  "dropped": {
+    "answer_too_short": 194,
+    "pre_caddy_v2": 140,
+    "question_too_short": 24,
+    "no_maintainer_reply": 5,
+    "pointer_only_answer": 1
+  },
+  "thresholds": {
+    "v2_cutoff": "2020-05-04",
+    "min_answer_chars_excluding_quotes_and_boilerplate": 300,
+    "min_question_chars": 80,
+    "maintainer_associations": [
+      "COLLABORATOR",
+      "MEMBER",
+      "OWNER"
+    ]
+  },
+  "kept_with_cited_docs_urls": 130
+}
