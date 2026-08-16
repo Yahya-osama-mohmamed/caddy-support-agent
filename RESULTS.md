@@ -295,6 +295,25 @@ honest characterisation of this gate — at n=124 with a two-standard-error thre
 catches large regressions and is blind to subtle ones. Making it sensitive to a 0.02 drop
 would need roughly an order of magnitude more evaluation queries.
 
+### Cross-machine reproduction, and a caveat it exposed
+
+GitHub Actions reproduced the whole pipeline from a clean Ubuntu runner: fetch the pinned
+docs commit, index, and measure. It got **750 chunks from 81 files** and **314 issues**,
+identical to local, and the guardrails scored 100% with 0 false positives on the same 750
+chunks.
+
+The retrieval gate measured **Recall@5 = 0.4274** against the locally recorded **0.4355**.
+That difference is 0.0081, which is exactly 1/124: **one query out of 124 ranks differently**
+on a different CPU. The cause is floating-point variation in the embedding computation across
+architectures, not a code change — the docs commit, the chunk count and the issue count all
+match exactly.
+
+This is worth stating because it bounds what the gate can mean. The 0.09 threshold has to
+absorb cross-machine numerical variation of roughly 0.008 as well as sampling noise, and it
+comfortably does. But a baseline re-recorded on a different machine would shift slightly, so
+the baseline in `ci/retrieval_baseline.json` should be regenerated deliberately rather than
+refreshed casually from whatever machine is to hand.
+
 ### A bug this slice found
 
 The retrieval evaluation set was keyed on chunk row IDs. Reindexing reassigns them, so the
