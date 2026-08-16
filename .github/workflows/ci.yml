@@ -48,6 +48,14 @@ jobs:
       - name: Guardrails
         run: uv run python scripts/eval_guards.py
 
+      # The documentation is not vendored into this repository, so CI fetches it. Without
+      # --update this refetches the commit pinned in data/docs/SOURCE.json, which is what
+      # keeps the retrieval baseline comparable across runs.
+      - name: Fetch pinned documentation
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run python scripts/fetch_docs.py
+
       - name: Migrate and index
         run: |
           uv run alembic upgrade head

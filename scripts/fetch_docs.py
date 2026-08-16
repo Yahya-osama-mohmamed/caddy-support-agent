@@ -1,11 +1,16 @@
 """Fetch the Caddy documentation markdown at a pinned commit.
 
-The commit SHA is recorded alongside the files: the docs are a moving target, and a retrieval
-metric measured against unspecified content cannot be reproduced or defended.
+The docs are not redistributed in this repository -- caddyserver/website declares no licence
+-- so this script is how anyone reproduces the index. SOURCE.json records the exact commit,
+and by default this refetches *that* commit rather than the branch head. Following the branch
+would make the retrieval baseline drift every time Caddy edits a page, and the CI gate would
+then fail on someone else's documentation change rather than on a regression here.
 
-    GITHUB_TOKEN=$(gh auth token) uv run python scripts/fetch_docs.py
+    GITHUB_TOKEN=$(gh auth token) uv run python scripts/fetch_docs.py            # pinned
+    GITHUB_TOKEN=$(gh auth token) uv run python scripts/fetch_docs.py --update   # move the pin
 """
 
+import argparse
 import base64
 import json
 import os
@@ -19,12 +24,25 @@ REPO = "caddyserver/website"
 BRANCH = "master"
 PREFIX = "src/docs/"
 OUT_DIR = Path("data/docs")
+SOURCE = OUT_DIR / "SOURCE.json"
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--update",
+        action="store_true",
+        help="Move the pin to the current branch head, then re-measure the baseline",
+    )
+    args = parser.parse_args()
+
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         sys.exit("GITHUB_TOKEN is not set. Try: GITHUB_TOKEN=$(gh auth token) uv run ...")
+
+    pinned = None
+    if SOURCE.exists() and not args.update:
+        pinned = json.loads(SOURCE.read_text(encoding="utf-8"))["commit"]
 
     client = httpx.Client(
         base_url="https://api.github.com",
@@ -37,10 +55,14 @@ def main() -> None:
     )
 
     with client:
-        head = client.get(f"/repos/{REPO}/commits/{BRANCH}")
-        head.raise_for_status()
-        sha = head.json()["sha"]
-        print(f"{REPO}@{sha[:12]}")
+        if pinned:
+            sha = pinned
+            print(f"{REPO}@{sha[:12]} (pinned by SOURCE.json)")
+        else:
+            head = client.get(f"/repos/{REPO}/commits/{BRANCH}")
+            head.raise_for_status()
+            sha = head.json()["sha"]
+            print(f"{REPO}@{sha[:12]} (branch head; the pin has moved)")
 
         tree = client.get(f"/repos/{REPO}/git/trees/{sha}", params={"recursive": "1"})
         tree.raise_for_status()

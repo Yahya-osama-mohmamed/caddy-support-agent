@@ -182,6 +182,21 @@ uv run python scripts/index_docs.py
 uv run pytest -q
 ```
 
+### Data provenance
+
+Caddy's documentation is **not vendored into this repository**. `caddyserver/website` declares
+no licence, so redistributing 81 verbatim files from it here would not be appropriate.
+`scripts/fetch_docs.py` fetches them instead, and by default refetches the exact commit
+recorded in `data/docs/SOURCE.json` (`15ac087c`) rather than the branch head &mdash; following
+the branch would make the retrieval baseline drift whenever Caddy edits a page, and the CI
+gate would then fail on someone else's documentation change. Verified: refetching from the pin
+reproduces 750 chunks and Recall@5 = 0.4355 exactly.
+
+The evaluation corpus in `data/corpus/` **is** committed, because it is the ground truth every
+number here is measured against and the results are not reproducible without it. It is a
+filtered derivative of public issues from `caddyserver/caddy` (Apache-2.0), and every pair
+carries the URL of the issue it came from.
+
 Postgres comes from `pgserver` rather than Docker, because the machine this was built on has
 no Docker daemon. It is a real Postgres with pgvector 0.6.2. CI uses the
 `pgvector/pgvector:pg16` service image against the same migrations.
