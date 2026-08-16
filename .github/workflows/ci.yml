@@ -45,9 +45,6 @@ jobs:
       - name: Unit tests
         run: uv run pytest -q
 
-      - name: Guardrails
-        run: uv run python scripts/eval_guards.py
-
       # The documentation is not vendored into this repository, so CI fetches it. Without
       # --update this refetches the commit pinned in data/docs/SOURCE.json, which is what
       # keeps the retrieval baseline comparable across runs.
@@ -61,6 +58,11 @@ jobs:
           uv run alembic upgrade head
           uv run python scripts/index_docs.py
           uv run python scripts/index_issues.py
+
+      # After indexing, because the guardrail evaluation measures false positives against the
+      # indexed documentation. Run before it, this step reports a meaningless zero.
+      - name: Guardrails
+        run: uv run python scripts/eval_guards.py
 
       # The gate that blocks the pull request. It applies a fixed threshold derived offline
       # from measured variance (see DECISIONS.md); it does not run a significance test.
