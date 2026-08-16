@@ -1,0 +1,9 @@
+{
+  "config": "hybrid",
+  "metric": "recall@5",
+  "subset_size": 124,
+  "seed": 20260816,
+  "value": 0.4355,
+  "threshold": 0.09,
+  "threshold_derivation": "two standard errors of a proportion at this subset size: 2*sqrt(p(1-p)/n)"
+}

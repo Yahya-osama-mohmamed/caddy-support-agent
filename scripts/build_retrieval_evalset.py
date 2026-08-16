@@ -8,6 +8,12 @@ pages that no longer exist, or to anchors that have since been renamed, are drop
 counted — silently keeping them would make the ceiling on recall lower than 1.0 for reasons
 that have nothing to do with retrieval quality.
 
+Targets are (url, anchor) pairs, not chunk row IDs. Row IDs change every time the index is
+rebuilt, which silently zeroed the whole evaluation the first time a chunking change was
+tested — the metric collapsed to 0.000 and looked like a catastrophic regression when it was
+really the eval set pointing at rows that no longer existed. An anchor of null means any
+chunk from that page counts.
+
     uv run python scripts/build_retrieval_evalset.py
 """
 
@@ -69,7 +75,7 @@ async def main() -> None:
             continue
         stats["pairs_with_citations"] += 1
 
-        relevant: set[int] = set()
+        targets: set[tuple[str, str | None]] = set()
         matched_anchor = False
         for raw in item["cited_docs_urls"]:
             base, anchor = normalise(raw)
@@ -77,19 +83,19 @@ async def main() -> None:
                 stats["citation_page_not_in_index"] += 1
                 continue
             if anchor and (base, anchor) in by_url_anchor:
-                relevant.update(c.id for c in by_url_anchor[(base, anchor)])
+                targets.add((base, anchor))
                 matched_anchor = True
                 stats["citation_resolved_to_section"] += 1
             elif anchor:
                 # Anchor renamed or pointing at a sub-heading we merged; fall back to the
                 # page, which is a weaker but still honest target.
-                relevant.update(c.id for c in by_url[base])
+                targets.add((base, None))
                 stats["citation_anchor_missing_used_page"] += 1
             else:
-                relevant.update(c.id for c in by_url[base])
+                targets.add((base, None))
                 stats["citation_resolved_to_page"] += 1
 
-        if not relevant:
+        if not targets:
             stats["dropped_no_resolvable_citation"] += 1
             continue
 
@@ -98,7 +104,10 @@ async def main() -> None:
                 "issue_number": item["issue_number"],
                 "url": item["url"],
                 "query": build_query(item),
-                "relevant_chunk_ids": sorted(relevant),
+                "relevant_targets": [
+                    {"url": u, "anchor": a}
+                    for u, a in sorted(targets, key=lambda t: (t[0], t[1] or ""))
+                ],
                 "cited_docs_urls": item["cited_docs_urls"],
                 "granularity": "section" if matched_anchor else "page",
             }
@@ -114,7 +123,7 @@ async def main() -> None:
     report = {
         "n_eval_items": len(out),
         "granularity": {"section": n_section, "page": len(out) - n_section},
-        "median_relevant_chunks": sorted(len(r["relevant_chunk_ids"]) for r in out)[len(out) // 2],
+        "median_relevant_targets": sorted(len(r["relevant_targets"]) for r in out)[len(out) // 2],
         "counts": dict(stats.most_common()),
     }
     REPORT.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -124,7 +133,7 @@ async def main() -> None:
     print(
         f"\neval items: {len(out)}  (section-level {n_section}, page-level {len(out) - n_section})"
     )
-    print(f"median relevant chunks per query: {report['median_relevant_chunks']}")
+    print(f"median relevant targets per query: {report['median_relevant_targets']}")
 
 
 if __name__ == "__main__":

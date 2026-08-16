@@ -4,16 +4,16 @@
     -0.016129032258064516,
     0.16129032258064516
   ],
-  "p_permutation": 0.16,
+  "p_permutation": 0.1517,
   "n_pairs": 124,
-  "n_better": 21,
-  "n_worse": 12,
-  "n_tied": 91,
+  "n_better": 20,
+  "n_worse": 11,
+  "n_tied": 93,
   "baseline": "dense",
   "candidate": "hybrid",
   "metric": "recall@5",
   "baseline_mean": 0.3629032258064516,
   "candidate_mean": 0.43548387096774194,
-  "minimum_detectable_difference": 0.12894666712783454,
-  "n_required_for_observed_effect": 392
+  "minimum_detectable_difference": 0.12489668158063447,
+  "n_required_for_observed_effect": 368
 }

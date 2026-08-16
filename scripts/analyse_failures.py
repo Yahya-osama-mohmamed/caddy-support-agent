@@ -7,6 +7,7 @@ can be re-derived and argued with.
 """
 
 import argparse
+import asyncio
 import json
 import re
 from collections import Counter
@@ -14,10 +15,14 @@ from pathlib import Path
 from urllib.parse import urldefrag
 
 import numpy as np
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+from support_agent.db import DocChunk
+from support_agent.settings import get_settings
 
 RUNS = Path("data/eval/runs")
 EVAL = Path("data/eval/retrieval.jsonl")
-CHUNKS = Path("data/eval/chunk_text.json")
 
 # Backticked spans and bare snake_case/CAPS tokens are the identifiers users paste in:
 # directive names, option keys, error strings.
@@ -34,6 +39,30 @@ def identifiers(text: str) -> set[str]:
     return found
 
 
+async def target_text() -> dict[tuple[str, str | None], str]:
+    """Documentation text keyed the same way ground truth is, so a target can be looked up.
+
+    Keyed on (url, anchor) rather than chunk id: an id-keyed lookup silently returned empty
+    text after the evaluation set moved to stable targets, which zeroed the identifier
+    category and made the taxonomy look like a different finding than it is.
+    """
+    engine = create_async_engine(get_settings().database_url)
+    sessionmaker = async_sessionmaker(engine, expire_on_commit=False)
+    async with sessionmaker() as session:
+        rows = (
+            await session.execute(select(DocChunk.url, DocChunk.anchor, DocChunk.content))
+        ).all()
+    await engine.dispose()
+
+    text_by_target: dict[tuple[str, str | None], str] = {}
+    for url, anchor, content in rows:
+        base = url.rstrip("/")
+        text_by_target[(base, anchor)] = text_by_target.get((base, anchor), "") + " " + content
+        # A page-level target matches any chunk on the page.
+        text_by_target[(base, None)] = text_by_target.get((base, None), "") + " " + content
+    return text_by_target
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="dense")
@@ -46,7 +75,7 @@ def main() -> None:
         for line in EVAL.open(encoding="utf-8")
         if line.strip()
     }
-    chunk_text: dict[str, str] = json.loads(CHUNKS.read_text(encoding="utf-8"))
+    text_by_target = asyncio.run(target_text())
 
     misses = [p for p in per_item if p["first_relevant_rank"] is None]
     hits = [p for p in per_item if p["first_relevant_rank"] is not None]
@@ -55,12 +84,13 @@ def main() -> None:
 
     for p in misses:
         item = ev[p["issue_number"]]
-        wanted_pages = {urldefrag(u)[0].rstrip("/") for u in item["cited_docs_urls"]}
+        wanted_pages = {t["url"].rstrip("/") for t in item["relevant_targets"]}
         got_pages = {urldefrag(h["url"])[0].rstrip("/") for h in p["retrieved"]}
 
         query_ids = identifiers(item["query"])
         relevant_text = " ".join(
-            chunk_text.get(str(cid), "") for cid in item["relevant_chunk_ids"]
+            text_by_target.get((t["url"].rstrip("/"), t["anchor"]), "")
+            for t in item["relevant_targets"]
         ).lower()
         shared = {t for t in query_ids if t in relevant_text}
 

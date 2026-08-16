@@ -4,7 +4,7 @@
     "section": 67,
     "page": 57
   },
-  "median_relevant_chunks": 7,
+  "median_relevant_targets": 1,
   "counts": {
     "pairs_with_citations": 130,
     "kept": 124,

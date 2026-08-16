@@ -22,6 +22,17 @@ TERM = re.compile(r"[A-Za-z_][A-Za-z0-9_]{2,}")
 MAX_TERMS = 40
 
 
+def matches_target(hit: "Hit", target: dict) -> bool:
+    """Does this hit satisfy a ground-truth target?
+
+    Targets are (url, anchor) rather than chunk ids so the evaluation survives reindexing.
+    A null anchor means the citation named a page, so any chunk from it counts.
+    """
+    if hit.url.rstrip("/") != target["url"].rstrip("/"):
+        return False
+    return target["anchor"] is None or hit.anchor == target["anchor"]
+
+
 @dataclass
 class Hit:
     chunk_id: int

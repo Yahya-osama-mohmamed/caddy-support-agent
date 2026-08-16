@@ -1,8 +1,8 @@
 {
   "n_queries": 124,
-  "n_misses": 52,
+  "n_misses": 53,
   "categories": {
-    "identifier_in_target_but_unranked": 20,
+    "identifier_in_target_but_unranked": 21,
     "right_page_wrong_section": 16,
     "topic_mismatch_concept_page": 10,
     "long_diluted_query": 6
@@ -38,7 +38,7 @@
     ]
   },
   "median_query_chars": {
-    "miss": 602.0,
-    "hit": 581.5
+    "miss": 604.0,
+    "hit": 574.0
   }
 }

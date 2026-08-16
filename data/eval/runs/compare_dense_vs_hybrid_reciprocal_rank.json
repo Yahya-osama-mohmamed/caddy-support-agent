@@ -1,10 +1,10 @@
 {
-  "mean_difference": 0.050822452636968767,
+  "mean_difference": 0.047865463389656936,
   "ci95": [
-    -0.002478238607270867,
-    0.10589869751664105
+    -0.0047067812339989705,
+    0.10213589669738862
   ],
-  "p_permutation": 0.0746,
+  "p_permutation": 0.0885,
   "n_pairs": 124,
   "n_better": 39,
   "n_worse": 29,
@@ -13,7 +13,7 @@
   "candidate": "hybrid",
   "metric": "reciprocal_rank",
   "baseline_mean": 0.24097222222222223,
-  "candidate_mean": 0.291794674859191,
-  "minimum_detectable_difference": 0.07874146567567057,
-  "n_required_for_observed_effect": 298
+  "candidate_mean": 0.28883768561187917,
+  "minimum_detectable_difference": 0.07727589478190905,
+  "n_required_for_observed_effect": 324
 }

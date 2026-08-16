@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    # Postgres with pgvector. Locally the same database is provided by pgserver
+    # (scripts/db_up.py) because this project's development machine has no Docker.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: support_agent
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/support_agent
+      DATABASE_URL_SYNC: postgresql://postgres:postgres@localhost:5432/support_agent
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - run: uv sync --frozen
+
+      - name: Lint
+        run: |
+          uv run ruff check src/ scripts/ tests/
+          uv run ruff format --check src/ scripts/ tests/
+
+      - name: Unit tests
+        run: uv run pytest -q
+
+      - name: Guardrails
+        run: uv run python scripts/eval_guards.py
+
+      - name: Migrate and index
+        run: |
+          uv run alembic upgrade head
+          uv run python scripts/index_docs.py
+          uv run python scripts/index_issues.py
+
+      # The gate that blocks the pull request. It applies a fixed threshold derived offline
+      # from measured variance (see DECISIONS.md); it does not run a significance test.
+      - name: Retrieval regression gate
+        run: uv run python scripts/ci_gate.py --config hybrid

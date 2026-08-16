@@ -10,8 +10,10 @@ import numpy as np
 
 from support_agent.settings import get_settings
 
-# bge models are trained with an instruction prefix on the query side only. Omitting it
-# measurably costs retrieval quality, and applying it to documents costs quality too.
+# bge models are trained with this instruction prefix on the query side only. Kept because it
+# is the model's documented interface, but measured rather than assumed: removing it left
+# Recall@5 unchanged at 0.363 (dense) and moved hybrid from 0.435 to 0.411, well inside this
+# evaluation set's noise. It is documented usage that costs nothing, not a proven win.
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 

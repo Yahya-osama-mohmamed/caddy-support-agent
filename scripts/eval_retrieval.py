@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from support_agent.retrieval import dense_search, hybrid_search, lexical_search
+from support_agent.retrieval import dense_search, hybrid_search, lexical_search, matches_target
 from support_agent.settings import get_settings
 
 EVAL = Path("data/eval/retrieval.jsonl")
@@ -57,8 +57,10 @@ async def run(config: str) -> dict:
     async with sessionmaker() as session:
         for item in items:
             hits = await search(session, item["query"], k=MAX_K)
-            relevant = set(item["relevant_chunk_ids"])
-            ranks = [i + 1 for i, h in enumerate(hits) if h.chunk_id in relevant]
+            targets = item["relevant_targets"]
+            ranks = [
+                i + 1 for i, h in enumerate(hits) if any(matches_target(h, t) for t in targets)
+            ]
             first = ranks[0] if ranks else None
             per_item.append(
                 {
